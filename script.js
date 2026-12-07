@@ -123,3 +123,89 @@ async function loadGitHub(){
 loadGitHub();
 
 $('#skill-count').textContent=String(profile.skills.length).padStart(2,'0');$('#cert-count').textContent=String(profile.certificates.length).padStart(2,'0');
+// AI Portfolio Assistant
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const chatbox = document.getElementById("ai-chatbox");
+    const toggle = document.getElementById("ai-toggle");
+    const close = document.getElementById("ai-close");
+    const form = document.getElementById("ai-form");
+    const input = document.getElementById("ai-input");
+    const messages = document.getElementById("ai-messages");
+
+    let busy = false;
+
+    toggle.addEventListener("click", () => {
+        chatbox.hidden = !chatbox.hidden;
+    });
+
+    close.addEventListener("click", () => {
+        chatbox.hidden = true;
+    });
+
+    form.addEventListener("submit", async (e) => {
+
+        e.preventDefault();
+
+        const question = input.value.trim();
+
+        if (!question || busy) return;
+
+        busy = true;
+
+        const userMessage = document.createElement("div");
+
+        userMessage.className = "ai-user";
+        userMessage.textContent = question;
+
+        messages.appendChild(userMessage);
+
+        input.value = "";
+
+        const botMessage = document.createElement("div");
+
+        botMessage.className = "ai-bot";
+        botMessage.textContent = "AI is thinking...";
+
+        messages.appendChild(botMessage);
+        messages.scrollTop = messages.scrollHeight;
+
+        try {
+
+            const response = await fetch("/api/chat", {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    message: question
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error);
+            }
+
+            botMessage.textContent = data.reply;
+
+        } catch (error) {
+
+            botMessage.textContent =
+                "AI unavailable. Please check server and API key.";
+
+            console.error(error);
+
+        } finally {
+
+            busy = false;
+            messages.scrollTop = messages.scrollHeight;
+
+        }
+    });
+
+});
