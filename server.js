@@ -8,7 +8,9 @@ const files = {
     "/script.js": "script.js",
     "/profile.jpeg": "profile.jpeg",
     "/kcc-campus.jpg": "kcc-campus.jpg",
-    "/resume.html": "resume.html"
+    "/resume.html": "resume.html",
+    "/certificates/apna-college-delta.pdf": "certificates/apna-college-delta.pdf",
+    "/certificates/oracle-fusion-cloud-erp.pdf": "certificates/oracle-fusion-cloud-erp.pdf"
 };
 
 const mime = {
@@ -16,7 +18,8 @@ const mime = {
     css: "text/css",
     js: "application/javascript",
     jpeg: "image/jpeg",
-    jpg: "image/jpeg"
+    jpg: "image/jpeg",
+    pdf: "application/pdf"
 };
 
 let requests = 0;
