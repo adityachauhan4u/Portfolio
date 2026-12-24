@@ -1,8 +1,21 @@
-# Animated developer portfolio
-1. Extract the ZIP. Open this folder in VS Code.
-2. Open index.html in a browser (or use Live Server). No npm or backend required.
-3. In script.js edit profile name, photo, GitHub, LinkedIn, email and verified certificates. For a photo, copy your image into this folder and set photo: 'photo.jpg'. Edit the initials in index.html and the resume in resume.html.
-4. GitHub grid shows recent public events fetched from GitHub REST API; full contribution history is linked. Internet required; GitHub event data can be delayed. Portfolio guide is a local FAQ, not an AI service. Resume opens a printable draft; use Save as PDF.
-5. The cinematic intro lasts about 4.3 seconds; click or tap anywhere to skip it.
-6. Use the Photo button to preview your own picture locally. For a permanent photo visible to every visitor, set profile.photo to an included image path.
-7. The live location button requests browser geolocation only when clicked. It requires HTTPS or localhost and permission. Coordinates remain in the page unless you open the map link.
+# Aditya Chauhan — Portfolio
+Next.js App Router, React and Framer Motion. This edition is configured for the existing GitHub repository named Portfolio and GitHub Pages project URL.
+
+## Local development
+Extract all files to a folder, open it in VS Code, and run:
+```powershell
+npm install
+npm run dev
+```
+Open http://localhost:3000. Node.js 22 is recommended.
+
+## Replace the old repository safely
+1. In a separate folder, run `git clone https://github.com/adityachauhan4u/Portfolio.git`. Enter the cloned Portfolio folder.
+2. Make a backup branch: `git branch backup-old-portfolio` and `git push origin backup-old-portfolio`.
+3. In the fresh clone run `git rm -r -- .` (this stages removal of old tracked files but keeps .git and the backup).
+4. Copy the contents of this ZIP into the clone, including .github and .gitignore. Do not copy .git from anywhere else. Ensure package.json and app/ are in the repo root.
+5. Commit `git add .`, `git commit -m "Replace with Next.js portfolio"` and push `git push origin main`.
+6. Go to GitHub repository Settings > Pages > Build and deployment > Source and select GitHub Actions (not Deploy from a branch). On the Actions tab, manually run "Deploy portfolio to GitHub Pages" if needed.
+7. Open the URL after deployment: https://adityachauhan4u.github.io/Portfolio/
+
+The GitHub workflow builds the static export using /Portfolio as the base path. If you rename the repo, update PAGES_BASE_PATH in .github/workflows/deploy.yml to the new repo name. The local portfolio guide is a FAQ; no external AI key is required.
